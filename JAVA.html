@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JAVA - HeyBCA</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #ffffff;
+            color: #111827;
+        }
+
+        .container {
+            max-width: 1470px;
+            margin: 0 auto;
+            padding: 60px 30px 40px;
+        }
+
+        /* Header */
+        .header {
+            margin-bottom: 70px;
+        }
+
+        .header h1 {
+            font-size: 58px;
+            font-weight: 700;
+            letter-spacing: -2px;
+            margin-bottom: 18px;
+            color: #111827;
+        }
+
+        .header p {
+            max-width: 900px;
+            font-size: 21px;
+            line-height: 1.6;
+            color: #38516d;
+        }
+
+        /* Search and Filters */
+        .filters {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 18px;
+            margin-bottom: 38px;
+        }
+
+        .search-box,
+        select {
+            height: 56px;
+            border: 1px solid #d1d7df;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 16px;
+            color: #111827;
+        }
+
+        .search-box {
+            display: flex;
+            align-items: center;
+            padding: 0 18px;
+        }
+
+        .search-icon {
+            font-size: 25px;
+            color: #94a3b8;
+            margin-right: 12px;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            font-size: 16px;
+            color: #334155;
+        }
+
+        .search-box input::placeholder {
+            color: #64748b;
+        }
+
+        select {
+            padding: 0 18px;
+            outline: none;
+            cursor: pointer;
+        }
+
+        /* Cards */
+        .program-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 28px;
+        }
+
+        .card {
+            border: 1px solid #e0e4e9;
+            border-radius: 11px;
+            background: #fff;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.06);
+            transition: 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 7px 18px rgba(0, 0, 0, 0.10);
+        }
+
+        .card-content {
+            padding: 28px 29px 30px;
+        }
+
+        .tags {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .tag {
+            background: #f1f3f5;
+            color: #30475e;
+            border-radius: 5px;
+            padding: 7px 12px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .card h2 {
+            font-size: 19px;
+            margin-bottom: 9px;
+            color: #111827;
+        }
+
+        .subject {
+            color: #60758d;
+            font-size: 15px;
+            margin-bottom: 25px;
+        }
+
+        .details {
+            color: #94a3b8;
+            font-size: 13px;
+        }
+
+        .separator {
+            margin: 0 8px;
+        }
+
+        /* Download section */
+        .download-section {
+            border-top: 1px solid #edf0f3;
+            padding: 18px 19px 20px;
+        }
+
+        .download-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 45px;
+            border-radius: 7px;
+            background: #000000;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .download-btn:hover {
+            background: #222222;
+        }
+
+        .download-icon {
+            font-size: 20px;
+            margin-right: 10px;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 55px 20px 25px;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        footer strong {
+            color: #334155;
+        }
+
+        /* Responsive */
+        @media (max-width: 900px) {
+            .program-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .filters {
+                grid-template-columns: 1fr;
+            }
+
+            .header h1 {
+                font-size: 45px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 35px 18px;
+            }
+
+            .program-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header {
+                margin-bottom: 40px;
+            }
+
+            .header h1 {
+                font-size: 38px;
+            }
+
+            .header p {
+                font-size: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- Header -->
+    <div class="header">
+        <h1>JAVA - HeyBCA</h1>
+        <p>
+            Access Java programming lab programs for BCA students.
+            Download Java programs 1 to 9 for your practical and academic preparation.
+        </p>
+    </div>
+
+    <!-- Search & Filters -->
+    <div class="filters">
+
+        <div class="search-box">
+            <span class="search-icon">⌕</span>
+            <input type="text" id="searchInput"
+                   placeholder="Search programs...">
+        </div>
+
+        <select>
+            <option>All Departments</option>
+            <option>BCA</option>
+        </select>
+
+        <select>
+            <option>All Semesters</option>
+            <option>Semester 5</option>
+        </select>
+
+    </div>
+
+    <!-- Programs -->
+    <div class="program-grid" id="programGrid">
+
+        <!-- Program 1 -->
+        <div class="card" data-name="JAVA LAB 1">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 1</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 1
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a49f19a6484b672ac837f92">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 2 -->
+        <div class="card" data-name="JAVA LAB 2">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 2</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 2
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a49f1bd4791990de23cc92c">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 3 -->
+        <div class="card" data-name="JAVA LAB 3">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 3</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 3
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a49f1d64791990de23cc92d">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 4 -->
+        <div class="card" data-name="JAVA LAB 4">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA LAB</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 4</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 4
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a49f1ec4791990de23cc92e">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 5 -->
+        <div class="card" data-name="JAVA LAB 5">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 5</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 5
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a7d4ed3a48658c31605a310">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 6 -->
+        <div class="card" data-name="JAVA LAB 6">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 6</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 6
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a7d4efba48658c31605a311">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 7 -->
+        <div class="card" data-name="JAVA LAB 7">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 7</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 7
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a7d4f0da48658c31605a312">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 8 -->
+        <div class="card" data-name="JAVA LAB 8">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 8</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 8
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a7d4f21a48658c31605a313">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+        <!-- Program 9 -->
+        <div class="card" data-name="JAVA LAB 9">
+            <div class="card-content">
+                <div class="tags">
+                    <span class="tag">BCA</span>
+                    <span class="tag">JAVA</span>
+                </div>
+
+                <h2>JAVA LAB 9</h2>
+
+                <div class="subject">
+                    Subject: Java · Semester 5
+                </div>
+
+                <div class="details">
+                    Java Program 9
+                </div>
+            </div>
+
+            <div class="download-section">
+                <a class="download-btn"
+                   href="https://heybca.vercel.app/api/download/files/6a7d4f2ea48658c31605a314">
+                    <span class="download-icon">⇩</span>
+                    Download
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Footer -->
+<footer>
+    A <strong>MicroX</strong> project · <strong>NAME</strong>
+</footer>
+
+
+<script>
+    // Search functionality
+    const searchInput = document.getElementById("searchInput");
+    const cards = document.querySelectorAll(".card");
+
+    searchInput.addEventListener("input", function () {
+        const search = this.value.toLowerCase().trim();
+
+        cards.forEach(card => {
+            const name = card.dataset.name.toLowerCase();
+
+            if (name.includes(search)) {
+                card.style.display = "";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
